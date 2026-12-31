@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a24" />
+    <title>西成高铁 · 驾驶模拟</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="simulator">
+      <div id="scene" class="scene" aria-label="西成高铁驾驶视角三维模拟"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="西成高铁模拟驾驶首页">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-copy">
+            <strong>西成高铁</strong>
+            <small>DRIVER SIMULATOR</small>
+          </span>
+        </a>
+        <div class="route-pill">
+          <span class="route-dot"></span>
+          <span>成 都 东</span>
+          <span class="route-line"></span>
+          <span>西 安 北</span>
+          <span class="route-tag">西成线</span>
+        </div>
+        <button id="sound-toggle" class="icon-button is-muted" type="button" aria-label="开启环境音" title="环境音">
+          <svg id="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12.5 2a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12Zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18Z"/></svg>
+        </button>
+      </header>
+
+      <section class="trip-card glass-card" aria-label="行程信息">
+        <div class="eyebrow"><span class="live-dot"></span>模拟线路</div>
+        <div class="trip-heading">
+          <div>
+            <span class="city-label">当前区段</span>
+            <strong id="current-place">成都平原</strong>
+          </div>
+          <div class="trip-divider"></div>
+          <div class="destination">
+            <span class="city-label">终点站</span>
+            <strong>西安北</strong>
+          </div>
+        </div>
+        <div class="progress-labels">
+          <span>成都东</span>
+          <span id="distance-label">0 <small>/ 658 km</small></span>
+          <span>西安北</span>
+        </div>
+        <div class="progress-track"><span id="route-progress"></span><i></i></div>
+        <div class="trip-foot">
+          <span><span class="weather-icon">☀</span> 晴间多云</span>
+          <span>能见度 <b>10 km</b></span>
+        </div>
+      </section>
+
+      <section class="speed-card glass-card" aria-label="列车速度">
+        <span class="eyebrow">实时速度 <small>TRAIN SPEED</small></span>
+        <div class="speed-readout"><strong id="speed-value">0</strong><span>km/h</span></div>
+        <div class="speed-limit">
+          <span class="limit-sign"><b>2</b><i>5</i><b>0</b></span>
+          <span>当前限速 <b>250 km/h</b></span>
+        </div>
+        <div class="speed-track"><span id="speed-fill"></span><i class="speed-marker"></i></div>
+        <div class="speed-scale"><span>0</span><span>125</span><span>250</span></div>
+      </section>
+
+      <div class="view-label"><span class="view-crosshair"></span>驾驶视角 <i></i></div>
+      <div class="windshield-glint" aria-hidden="true"></div>
+
+      <section class="dashboard" aria-label="列车操纵台">
+        <div class="dash-topline"><span>CR400AF · 复兴号</span><span class="dash-status"><i></i>系统正常</span></div>
+        <div class="dash-controls">
+          <div class="lever-control">
+            <div class="control-title"><span>牵引手柄</span><span class="control-state" id="power-label">惰行</span></div>
+            <div class="range-wrap power-range">
+              <span class="range-min">0</span>
+              <input id="power-control" type="range" min="0" max="100" value="0" aria-label="牵引功率" />
+              <span class="range-max">牵引</span>
+            </div>
+            <div class="range-ticks"><span>惰行</span><span>50%</span><span>全牵引</span></div>
+          </div>
+          <div class="dash-separator"></div>
+          <div class="lever-control brake-control">
+            <div class="control-title"><span>制动手柄</span><span class="control-state" id="brake-label">缓解</span></div>
+            <div class="range-wrap brake-range">
+              <span class="range-min">缓解</span>
+              <input id="brake-control" type="range" min="0" max="100" value="0" aria-label="制动强度" />
+              <span class="range-max">制动</span>
+            </div>
+            <div class="range-ticks"><span>缓解</span><span>常用</span><span>紧急</span></div>
+          </div>
+          <div class="dash-separator dash-separator-right"></div>
+          <div class="drive-actions">
+            <button id="run-toggle" class="run-button" type="button">
+              <svg id="run-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>
+              <span>开始运行</span>
+            </button>
+            <button id="reset-button" class="reset-button" type="button" title="重置本次行程">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.67M4 4v4.67h4.67M12 8v4l2.5 1.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-footer">
+          <span><kbd>↑</kbd><kbd>↓</kbd> 调节牵引</span>
+          <span><kbd>空格</kbd> 紧急制动</span>
+          <span><kbd>回车</kbd> 开始 / 暂停</span>
+          <span class="sim-note">线路及沿线景观为模拟构建 · 非实车运行数据</span>
+        </div>
+      </section>
+
+      <div id="loading" class="loading-state"><span class="loader"></span><span>正在准备驾驶舱</span></div>
+      <div id="error-message" class="error-message" role="alert" hidden>3D 场景加载失败，请检查网络连接后刷新页面。</div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
